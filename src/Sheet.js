@@ -101,8 +101,10 @@ function importExport() {
   inv.getRange(2, 1, merged.rows.length, INV_HEADERS.length).setValues(merged.rows);
   var o = refresh_();
   SpreadsheetApp.getActive().setActiveSheet(sheet_('Overdue'));
+  var locale = SpreadsheetApp.getActive().getSpreadsheetLocale();
+  var localeNote = /^en_US/.test(locale) ? '' : '\n\nThis sheet uses ' + locale + ' date settings. US exports (QuickBooks, Jobber, Square) write dates month first; if a due date looks wrong, set File > Settings > Locale to United States, then bring in the export again.';
   ui.alert(merged.added + ' new, ' + merged.updated + ' updated' + (merged.closed ? ', ' + merged.closed + ' no longer in the export (set to 0 balance: paid or voided?)' : '') + '.\n' +
-    o.list.length + ' overdue.' + (res.problems.length ? '\n\nCheck:\n' + res.problems.join('\n') : ''));
+    o.list.length + ' overdue.' + (res.problems.length ? '\n\nCheck:\n' + res.problems.join('\n') : '') + localeNote);
 }
 
 function refresh() {
@@ -182,7 +184,8 @@ function loadSampleData() {
   if (inv.getLastRow() > 1) inv.getRange(2, 1, inv.getLastRow() - 1, INV_HEADERS.length).clearContent();
   var imp = sheet_('Import'), rows = sampleExport(today_());
   imp.clear();
-  imp.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
+  // Plain text, like a downloaded export: stops Sheets re-reading 11/01/2026 as 11 January in non-US locales.
+  imp.getRange(1, 1, rows.length, rows[0].length).setNumberFormat('@').setValues(rows);
   importExport();
 }
 

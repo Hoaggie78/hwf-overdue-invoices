@@ -204,6 +204,7 @@ No due date in your export? It uses the invoice date plus your terms (Settings, 
 | An invoice you were paid for is still listed | It's still in your export, or you didn't bring in a new one. | Bring in a fresh export, or set **Balance due** to 0. |
 | No reminder drafts | Reminder emails is Off, the customer has no email, or no invoice reached a new step. | Check Settings; add the email; use **Make reminders now** to test. |
 | A customer got a reminder while on a payment plan | The invoice wasn't paused. | **Pause reminders? = yes**. |
+| A due date is months off (for example January instead of November) | Your sheet reads dates day-first (UK or another locale), but US exports write them month-first. | **File → Settings → Locale: United States**, then bring in the export again. |
 | No **Overdue invoices** menu | Not reloaded, or the script wasn't saved. | Reload; check Extensions → Apps Script. |
 | "Google hasn't verified this app" | Normal for your own script. | **Advanced → Go to … (unsafe)**, tick **Select all**, **Continue**. |
 
