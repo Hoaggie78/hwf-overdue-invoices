@@ -206,6 +206,7 @@ No due date in your export? It uses the invoice date plus your terms (Settings, 
 | A customer got a reminder while on a payment plan | The invoice wasn't paused. | **Pause reminders? = yes**. |
 | A due date is months off (for example January instead of November) | Your sheet reads dates day-first (UK or another locale), but US exports write them month-first. | **File → Settings → Locale: United States**, then bring in the export again. |
 | No **Overdue invoices** menu | Not reloaded, or the script wasn't saved. | Reload; check Extensions → Apps Script. |
+| "Script … experienced an error" right after another menu item | Google was still finishing the first one. | Wait 30 seconds and choose the menu item again. |
 | "Google hasn't verified this app" | Normal for your own script. | **Advanced → Go to … (unsafe)**, tick **Select all**, **Continue**. |
 
 Still stuck? Email **contact@hoagieworkforce.com** or call or text **(707) 502-2302**.
